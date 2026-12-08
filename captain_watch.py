@@ -63,6 +63,10 @@ def find_date(url, texts, nearby):
     m = re.search(r"(20\d\d)-(\d\d)-(\d\d)", url)
     if m:
         return "-".join(m.groups())
+    # The site shows the post date like 2026.11.13 next to the author name
+    m = re.search(r"(20\d\d)\.(\d\d)\.(\d\d)", " ".join(texts) + " " + nearby)
+    if m:
+        return fmt_date(m)
     for t in texts + [nearby]:
         m = DATE_RE.search(t)
         if m:
