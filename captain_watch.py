@@ -20,6 +20,7 @@ SITE = "https://blog.fugle.tw"
 AUTHORS = [
     {"name": "艦長 J", "url": SITE + "/author/jonah-cheng", "keyword": "艦長"},
     {"name": "交易書生", "url": SITE + "/author/k-trading", "keyword": ""},
+    {"name": "麥米", "url": SITE + "/author/mymi", "keyword": ""},
 ]
 MAX_KEEP = 40             # posts to keep per author
 EXCERPT_LEN = 80          # short excerpt only (respect the author's copyright)
