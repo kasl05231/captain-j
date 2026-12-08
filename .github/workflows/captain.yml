@@ -1,0 +1,32 @@
+# Put this file at: .github/workflows/captain.yml
+name: Captain J watcher
+
+on:
+  schedule:
+    # Every 3 hours (UTC). Taiwan time = UTC + 8
+    - cron: "17 */3 * * *"
+  workflow_dispatch:  # "Run workflow" button for manual tests
+
+permissions:
+  contents: write     # needed to save docs/captain.json and docs/captain.html
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check new posts
+        env:
+          TOKEN: ${{ secrets.TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python captain_watch.py
+      - name: Save results to the repo
+        run: |
+          git config user.name "captain-bot"
+          git config user.email "captain-bot@users.noreply.github.com"
+          git add docs/captain.json docs/captain.html
+          git diff --cached --quiet || git commit -m "Update captain posts"
+          git push
