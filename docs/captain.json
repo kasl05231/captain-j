@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 20:05",
+ "updated": "2026-12-08 20:29",
  "posts": [
   {
    "title": "【11/23 更新】艦長 J 的投資點評與市場快訊（2026 不定期連載）",
@@ -199,6 +199,94 @@
    "date": "",
    "excerpt": "如果你是個做多的交易者，想要做好動能交易，就要做到「只在市場有向上的動能時積極交易，並在市場失去動能的時候停止交易」。更進階的交易者，則會在市場出現向下的動能時",
    "author": "交易書生",
+   "new": false
+  },
+  {
+   "title": "想抄主動式 ETF 的作業？超過 500 筆資料回測揭密：只看「持股異動」勝率僅 50%，搭配這 2 指標才算完整！",
+   "url": "https://blog.fugle.tw/post/active-etf-holdings-backtest",
+   "date": "2026-09-09",
+   "excerpt": "主動式 ETF 近期在台灣掀起熱潮，掛牌檔數持續增加。依據台灣法規，主動式 ETF 每個交易日收盤後，經理人都必須揭露完整的「申購買回清單（PCF，也就是完整的",
+   "author": "麥米",
+   "new": false
+  },
+  {
+   "title": "投資裡的「騙」有各種樣貌！但不變的有這一點",
+   "url": "https://blog.fugle.tw/post/can-you-recognize-ponzi-scheme",
+   "date": "2020-01-18",
+   "excerpt": "新的一年，一開始我們就得要有好的開始，好的開始也來自於認清那些可能對你不利的風險。在投資的世界裡，我們永遠會見到一種特殊的人：騙子。所以進入投資的世界，第一步要",
+   "author": "麥米",
+   "new": false
+  },
+  {
+   "title": "免盯盤，發現 ETF 買賣時機！「樂活通道 x 樂活五線譜」",
+   "url": "https://blog.fugle.tw/post/use-indicator-lohas-to-tell-if-its-the-best-timing-to-buy-or-sell-a-etf",
+   "date": "2019-10-24",
+   "excerpt": "",
+   "author": "麥米",
+   "new": false
+  },
+  {
+   "title": "【時事短評】電信股成新物種？網路不只讓生活變「快」了",
+   "url": "https://blog.fugle.tw/post/the-next-big-challenge-of-telecom-service-providers-when-5g-is-live",
+   "date": "",
+   "excerpt": "隨著 5G 頻譜的競標頻傳天價，有關 電信股 的存股或是投資價值的討論又開始甚囂塵上，相信許多投資人對電信商花大錢標頻段是否有實質效益打上一個大問號，今天筆者就",
+   "author": "麥米",
+   "new": false
+  },
+  {
+   "title": "熱門音樂 APP，和上班族投資的關係？",
+   "url": "https://blog.fugle.tw/post/why-should-people-care-about-the-rise-of-music-streaming-apps",
+   "date": "",
+   "excerpt": "相信很多人（尤其是 35 歲以下的族群）很早就發現了「音樂串流」這個發生在你我身邊的大趨勢，這類服務的主要用戶，就是網路世代的原生族群，也應該是最早發現這個小趨",
+   "author": "麥米",
+   "new": false
+  },
+  {
+   "title": "理專不好說的避險陷阱：「高收益債」",
+   "url": "https://blog.fugle.tw/post/junk-bonds-should-never-be-considered-as-low-risk-investment",
+   "date": "",
+   "excerpt": "你是否曾被理財專員、親朋好友推薦過「高收益債」呢？ 首先，我們引用的新聞裡所提到的「垃圾債」，在這裡垃圾債指的就是「高收益債」，只是在不同的溝通管道，會有不同的",
+   "author": "麥米",
+   "new": false
+  },
+  {
+   "title": "5G 進行式：2020 潛力產業有它",
+   "url": "https://blog.fugle.tw/post/the-road-to-5g-whats-highlighted-in-2020",
+   "date": "",
+   "excerpt": "2019 年絕對是近幾年來各家研究機構對半導體產業預測最浮動的一年，從上半年看壞、到第三季受貿易戰影響，再到年底轉為樂觀，種種變化造成相關類股起伏。有在看富果研",
+   "author": "麥米",
+   "new": false
+  },
+  {
+   "title": "「人造肉」終於在台上市！是泡沫、還是改變市場的新星？",
+   "url": "https://blog.fugle.tw/post/is-cultured-meat-the-next-big-thing",
+   "date": "",
+   "excerpt": "美國人造肉公司 Beyond Meat（NASDAQ：BYND）於 IPO （上市發行參考價為 25 美元）後短短 13 週，股價曾一度漲到 239 美元，不過",
+   "author": "麥米",
+   "new": false
+  },
+  {
+   "title": "掌握電子業下一步興衰，必須參考「它」的價格",
+   "url": "https://blog.fugle.tw/post/use-dram-msrp-as-an-indicator-while-making-forecast-to-electronics-market",
+   "date": "",
+   "excerpt": "對於參與電子股的投資人而言，DRAM 的價格走勢（什麼是DRAM）其實是很重要的參考指標之一，今天就利用這則新聞短評，來教大家如何用公開資料，簡單快速掌握對 D",
+   "author": "麥米",
+   "new": false
+  },
+  {
+   "title": "當下一個 WeWork、國巨出現時，你能判斷它們估值已經過高嗎？",
+   "url": "https://blog.fugle.tw/post/how-do-investors-avoid-over-valuation-like-wework",
+   "date": "",
+   "excerpt": "市場效率問題一直是財經界研究的重要課題之一，在股票交易的市場上，又以法人（專業機構投資人）的看法最受到大家的重視，畢竟，這些機構投資人裡是由多位經驗豐富、聰明、",
+   "author": "麥米",
+   "new": false
+  },
+  {
+   "title": "一樣併購、兩樣情：錢櫃與好樂迪",
+   "url": "https://blog.fugle.tw/post/merge-analysis-about-cashbox-and-holiday-ktv",
+   "date": "",
+   "excerpt": "錢櫃於 2019 年 2 月提出要合併好樂迪以來，出現了政府（公平會）4 度禁止兩大龍頭合併的裁示。不過自從錢櫃於 8 月收到最終結果後，經過兩個月的整理，決定",
+   "author": "麥米",
    "new": false
   }
  ]
