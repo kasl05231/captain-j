@@ -48,27 +48,59 @@ def clean(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+DISCLAIMER = re.compile(r"本專欄由作者.*?千萬不要被我影響。\s*(＊＊＊)?", re.S)
+
+
+def find_date(url, texts):
+    """Get the post date from the link, or from the text."""
+    m = re.search(r"(20\d\d)-(\d\d)-(\d\d)", url)
+    if m:
+        return "-".join(m.groups())
+    for t in texts:
+        m = re.search(r"(20\d\d)\s*[./]\s*(\d{1,2})\s*[./]\s*(\d{1,2})", t)
+        if m:
+            y, mo, d = m.groups()
+            return f"{y}-{int(mo):02d}-{int(d):02d}"
+    return ""
+
+
 def parse_posts(page):
     """Find post links, titles, dates and a short excerpt on the author page."""
-    posts = {}
-    # Each post link looks like href="/post/xxxx"
+    found = {}  # url -> {"texts": [...], "alts": [...]}
+    # Each post link looks like href="/post/xxxx"; one post can have many links
     for m in re.finditer(r'href="(/post/[^"#?]+)"[^>]*>(.*?)</a>', page, re.S):
-        path, inner = m.group(1), clean(m.group(2))
-        if not inner or KEYWORD not in inner:
+        url = SITE + m.group(1)
+        raw = m.group(2)
+        item = found.setdefault(url, {"texts": [], "alts": []})
+        item["alts"] += [html.unescape(a) for a in re.findall(r'alt="([^"]+)"', raw)]
+        text = clean(raw)
+        if text:
+            item["texts"].append(text)
+
+    posts = []
+    for url, item in found.items():
+        all_text = " ".join(item["texts"] + item["alts"])
+        if KEYWORD not in all_text:
             continue
-        url = SITE + path
-        # Look a little after the link for a date like 2026.11.23
-        around = clean(page[m.end(): m.end() + 3000])
-        date_m = re.search(r"(20\d\d)[./-](\d\d)[./-](\d\d)", around)
-        date = "-".join(date_m.groups()) if date_m else ""
-        # Short excerpt: skip the fixed disclaimer text
-        body = re.sub(r"本專欄由作者.*?千萬不要被我影響。", "", around)
-        body = re.split(r"20\d\d[./-]\d\d[./-]\d\d", body)[0]  # stop at the date
-        excerpt = body.strip()[:EXCERPT_LEN]
-        # Keep the longest title seen for the same link
-        if url not in posts or len(inner) > len(posts[url]["title"]):
-            posts[url] = {"title": inner, "url": url, "date": date, "excerpt": excerpt}
-    return list(posts.values())
+        # Title: picture alt text is the cleanest; else a short text line
+        title = next((a for a in item["alts"] if KEYWORD in a), "")
+        if not title:
+            short = [t for t in item["texts"] if not t.startswith("本專欄")]
+            title = min(short, key=len) if short else ""
+        # Excerpt: the long card text, without the fixed disclaimer
+        longest = max(item["texts"], key=len) if item["texts"] else ""
+        excerpt = DISCLAIMER.sub("", longest).strip()
+        if not title:
+            title = excerpt[:40]
+        if excerpt == title:
+            excerpt = ""
+        posts.append({
+            "title": title,
+            "url": url,
+            "date": find_date(url, item["texts"]),
+            "excerpt": excerpt[:EXCERPT_LEN],
+        })
+    return posts
 
 
 def load_old():
@@ -99,7 +131,8 @@ def build_html(posts, updated):
         rows.append(
             f'<li><a href="{html.escape(p["url"])}">{html.escape(p["title"])}</a>{new_tag}'
             f'<div class="d">{html.escape(p["date"] or "date unknown")}</div>'
-            f'<div class="x">{html.escape(p["excerpt"])}…</div></li>'
+            + (f'<div class="x">{html.escape(p["excerpt"])}…</div>' if p.get("excerpt") else "")
+            + '</li>'
         )
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
@@ -132,7 +165,9 @@ def main():
     old_urls = {p["url"] for p in old}
     new_posts = [p for p in found if p["url"] not in old_urls]
 
-    # Merge: new first, then old ones; mark new ones
+    # Merge old and new; only posts found new in THIS run get the NEW tag
+    for p in old:
+        p["new"] = False
     for p in found:
         p["new"] = p["url"] not in old_urls
     merged = {p["url"]: p for p in old}
