@@ -11,6 +11,11 @@ on:
 permissions:
   contents: write     # needed to save docs/captain.json and docs/captain.html
 
+# Only one run at a time, so two runs never send the same alert twice
+concurrency:
+  group: captain
+  cancel-in-progress: false
+
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -30,4 +35,6 @@ jobs:
           git config user.email "captain-bot@users.noreply.github.com"
           git add docs/captain.json docs/captain.html
           git diff --cached --quiet || git commit -m "Update captain posts"
-          git push
+          # Retry if main moved while this job ran; fail loudly if it never gets pushed
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
+          echo "::error::push failed 3 times, results were not saved"; exit 1
