@@ -2,11 +2,9 @@
 name: Captain J watcher
 
 on:
-  schedule:
-    # Every 2 hours in daytime only (no night alerts).
-    # UTC 00..14 = Taiwan 08:17, 10:17, ... 22:17
-    - cron: "17 0-14/2 * * *"
-  workflow_dispatch:  # "Run workflow" button for manual tests
+  # Started by Google Apps Script (every 2 hours, 08:00-22:00 Taipei).
+  # GitHub's own schedule was removed because it often ran hours late.
+  workflow_dispatch:  # also the "Run workflow" button for manual tests
 
 permissions:
   contents: write     # needed to save docs/captain.json and docs/captain.html
