@@ -172,7 +172,7 @@ a{{color:#1a5fb4;text-decoration:none;font-weight:600}} .d{{color:#888;font-size
 @media (prefers-color-scheme:dark){{body{{background:#111;color:#ddd}}li{{background:#1c1c1c;border-color:#333}}a{{color:#78aeed}}.x{{color:#aaa}}}}
 </style></head><body>
 <h1>富果作者文章追蹤</h1>
-<div class="u">Updated: {updated}（來源：富果研究，只列標題與短摘要，全文請點連結）</div>
+<div class="u">最後變動：{updated}（來源：富果研究，只列標題與短摘要，全文請點連結）</div>
 <div class="nav">{nav}</div>
 {''.join(sections)}
 </body></html>"""
@@ -209,16 +209,30 @@ def main():
         mine.sort(key=lambda p: p.get("date", ""), reverse=True)
         posts += mine[:MAX_KEEP]
 
-    updated = datetime.now(TW).strftime("%Y-%m-%d %H:%M")
-    os.makedirs("docs", exist_ok=True)
-    with open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump({"updated": updated, "posts": posts}, f, ensure_ascii=False, indent=1)
-    with open(OUT_HTML, "w", encoding="utf-8") as f:
-        f.write(build_html(posts, updated))
-    print(f"Saved {len(posts)} posts. New: {len(to_notify)}")
+    # Write only when the list changed, so the repo does not get an empty commit every 2 hours.
+    # ("updated" = time of the last change. Is the watcher alive? See the GitHub Actions run list.)
+    try:
+        with open(OUT_JSON, encoding="utf-8") as f:
+            saved = json.load(f).get("posts", [])
+    except (OSError, ValueError):
+        saved = None
+    if posts == saved:
+        print(f"No change ({len(posts)} posts). Nothing saved.")
+    else:
+        updated = datetime.now(TW).strftime("%Y-%m-%d %H:%M")
+        os.makedirs("docs", exist_ok=True)
+        with open(OUT_JSON, "w", encoding="utf-8") as f:
+            json.dump({"updated": updated, "posts": posts}, f, ensure_ascii=False, indent=1)
+        with open(OUT_HTML, "w", encoding="utf-8") as f:
+            f.write(build_html(posts, updated))
+        print(f"Saved {len(posts)} posts. New: {len(to_notify)}")
 
     for p in to_notify[:5]:
-        send(f"📢 {p['author']} 有新文章\n{p['title']}\n{p['date']}\n{p['url']}")
+        # A failed notice must not stop the save step in the workflow (it would notify again next run)
+        try:
+            send(f"📢 {p['author']} 有新文章\n{p['title']}\n{p['date']}\n{p['url']}")
+        except Exception as e:  # noqa: BLE001
+            print(f"Telegram send failed: {e}")
 
 
 if __name__ == "__main__":
