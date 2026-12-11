@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 10:00",
+ "updated": "2026-12-11 18:00",
  "posts": [
   {
    "title": "【11/23 更新】艦長 J 的投資點評與市場快訊（2026 不定期連載）",
@@ -106,6 +106,14 @@
    "new": false
   },
   {
+   "title": "【書生觀點】台股再次重挫，風險燈號與轉折指標又一次完美閃崩",
+   "url": "https://blog.fugle.tw/post/taiex-crash-risk-light-ftd-signal-2026-12-11",
+   "date": "2026-12-11",
+   "excerpt": "一個經過驗證的交易規則加上紀律的執行，才是長期能在市場中活下來的唯一方法。 昨晚（12/10）因為某間 Neocloud 公司停工的消息影響，美股各大指數再次出",
+   "author": "交易書生",
+   "new": true
+  },
+  {
    "title": "【書生觀點】加權指數跌破轉折日低點，出清重新等待下一次轉折日",
    "url": "https://blog.fugle.tw/post/taiex-ftd-low-broken-exit-wait-next-turn-2026-12-07",
    "date": "2026-12-07",
@@ -157,7 +165,7 @@
    "title": "【交易技術】風險警示系統",
    "url": "https://blog.fugle.tw/post/risk-warning-system-market-breadth-otc-volatility",
    "date": "2026-09-30",
-   "excerpt": "2026/10/20 更新： 風險警示系統近期經過 5 種版本的更新迭代，目前準確性已較本篇說明的版本提高 50% 以上，因為系統仍然會持續迭代更新，所以我就不",
+   "excerpt": "",
    "author": "交易書生",
    "new": false
   },
