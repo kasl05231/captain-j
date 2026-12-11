@@ -2,7 +2,8 @@
 name: Captain J watcher
 
 on:
-  # Started by Google Apps Script (every 2 hours, 08:00-22:00 Taipei).
+  # Started by Google Apps Script (every 2 hours, 08:00-22:00 Taipei);
+  # the script is kasl05231/tw-disposal/scripts/trigger.gs (one script for both sites).
   # GitHub's own schedule was removed because it often ran hours late.
   workflow_dispatch:  # also the "Run workflow" button for manual tests
 
